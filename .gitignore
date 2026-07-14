@@ -1,0 +1,11 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.vsto
+*.manifest
+*.publish.xml
+TestResults/
+src/ComprehensiveFind.Word.AddIn/ComprehensiveFind.Development.props
+*.log
