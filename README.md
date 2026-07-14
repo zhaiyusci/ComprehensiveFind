@@ -44,6 +44,20 @@ To unregister the development add-in:
 .\scripts\Unregister-ComprehensiveFind.ps1
 ```
 
+## Build a distributable installer
+
+Inno Setup 6 is required in addition to the development requirements above. Generate the single-file installer with:
+
+```powershell
+.\scripts\Publish-ComprehensiveFind.ps1 -Version 0.1.0
+```
+
+The output is `dist\release\ComprehensiveFind-Setup-0.1.0.exe`. It installs the VSTO ClickOnce payload under the current user's local application directory, trusts the current development publisher certificate for that user, and invokes Microsoft's bootstrapper to check .NET Framework 4.8 and the VSTO Runtime. The payload remains available after bootstrapper exit because the Microsoft VSTO installer completes asynchronously. Comprehensive Find can be removed through Windows **Installed apps**.
+
+The current release certificate is self-signed. Windows therefore reports an unknown publisher before installation; a public production release should replace it with a certificate issued by a generally trusted code-signing authority.
+
+Prebuilt installers and matching SHA-256 checksum files are available from [GitHub Releases](https://github.com/zhaiyusci/ComprehensiveFind/releases).
+
 ## Verification
 
 After building, run:
